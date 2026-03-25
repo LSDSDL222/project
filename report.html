@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Data Analysis Report</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; margin: 40px auto; max-width: 900px; color: #333; }
+        h1, h2, h3 { color: #2C3E50; }
+        .container { background: #FDFDFD; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .highlight { background-color: #E8F4F8; padding: 15px; border-left: 4px solid #3498DB; margin: 20px 0; }
+        code { background: #EEE; padding: 2px 4px; border-radius: 4px; color: #C0392B; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { padding: 10px; border: 1px solid #DDD; text-align: left; }
+        th { background: #F4F6F6; }
+        .btn { display: inline-block; background: #3498DB; color: #FFF; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-top: 10px; }
+        .btn:hover { background: #2980B9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Interim / Final Report: Financial Data Analysis</h1>
+        <p><strong>Topic:</strong> Stock Return Prediction and Volatility Analysis</p>
+        <hr>
+        
+        <h2>1. Introduction & Problem Statement</h2>
+        <p>This project aims to solve the problem of predicting future returns and modeling the volatility of a financial asset (e.g., Apple stock, AAPL). Accurate return prediction and volatility modeling are crucial for quantitative trading, risk management, and option pricing. The clear answer provided by this project is a robust, dynamic web application that compares classical time series models (ARIMA, GARCH) against modern Machine Learning approaches (Random Forest) to determine which is more effective at capturing market patterns.</p>
+        
+        <div class="highlight">
+            <strong>Webapp Access:</strong> The interactive webapp is built using Streamlit. To run the webapp locally and adjust parameters dynamically:
+            <br>
+            <code>pip install -r requirements.txt</code>
+            <br>
+            <code>streamlit run app.py</code>
+        </div>
+
+        <h2>2. Proposed and Simple Models</h2>
+        
+        <h3>2.1 Simple Models (Baseline)</h3>
+        <p><strong>ARIMA (AutoRegressive Integrated Moving Average):</strong> Used to model the linear dependencies in the returns series.</p>
+        <ul>
+            <li><em>Constraints:</em> Assumes homoskedasticity (constant volatility) and requires the time series to be stationary.</li>
+            <li><em>Strengths:</em> Interpretable and well-grounded in statistical theory. Good for short-term linear trends.</li>
+            <li><em>Implementation:</em> We first apply the Augmented Dickey-Fuller (ADF) test to verify stationarity before fitting the ARMA model for returns.</li>
+        </ul>
+
+        <h3>2.2 Volatility Model</h3>
+        <p><strong>GARCH (Generalized Autoregressive Conditional Heteroskedasticity):</strong> Models the volatility clustering often found in financial data.</p>
+        <ul>
+            <li><em>Strengths:</em> Directly addresses heteroskedasticity, making it excellent for risk assessment and P-Quant pricing.</li>
+            <li><em>Weaknesses:</em> Does not predict directional returns, only the magnitude of price movements (volatility).</li>
+        </ul>
+
+        <h3>2.3 Proposed Advanced Model</h3>
+        <p><strong>Machine Learning (Random Forest Regressor):</strong> A non-parametric ensemble method used for return prediction.</p>
+        <ul>
+            <li><em>Strengths:</em> Can capture complex, non-linear relationships and interactions between lagged features. Robust to outliers and does not require strict stationarity.</li>
+            <li><em>Weaknesses:</em> Prone to overfitting in noisy financial data; lacks the interpretability of classical statistical models.</li>
+        </ul>
+
+        <h2>3. Parameter Learning & Adjustments</h2>
+        <p>The models' parameters are learned using historical stock data (via Yahoo Finance). The webapp allows users to dynamically adjust important parameters:</p>
+        <ul>
+            <li><strong>ARIMA (p, d, q):</strong> Determine the lag orders for autoregression, differencing, and moving average components.</li>
+            <li><strong>GARCH (p, q):</strong> Adjust the lags for the GARCH error variance components.</li>
+            <li><strong>Random Forest (n_estimators, max_depth, lags):</strong> Hyperparameters for the number of trees, maximum tree depth, and the number of historical days used as features.</li>
+        </ul>
+
+        <h2>4. Model Checking & Evaluation</h2>
+        <p>We check the models using the following methods:</p>
+        <ul>
+            <li><strong>Stationarity Check:</strong> The Augmented Dickey-Fuller (ADF) test is employed to check if the return series is stationary (p-value &lt; 0.05).</li>
+            <li><strong>Residual Diagnostics:</strong> Standard error and AIC/BIC metrics are provided in the webapp summary tables for ARIMA and GARCH.</li>
+            <li><strong>ML Evaluation:</strong> Mean Squared Error (MSE) and Mean Absolute Error (MAE) are calculated on a chronological hold-out test set (20% of data).</li>
+        </ul>
+
+        <h2>5. Comparison & Conclusion</h2>
+        <p>The difference between the proposed model (Random Forest) and the simple model (ARIMA) lies in their underlying assumptions and flexibility. ARIMA strictly models linear autocorrelation and requires stationarity, often yielding flat forecasts over longer horizons. Random Forest handles non-linearities and multiple lagged features simultaneously, potentially offering better predictive accuracy (lower MSE) but requiring careful tuning to avoid overfitting.</p>
+        <p>In conclusion, while ARIMA provides a solid, interpretable baseline, combining it with GARCH for risk assessment and utilizing Machine Learning for non-linear return prediction offers a comprehensive toolkit for financial analysis.</p>
+
+        <h2>6. References</h2>
+        <ul>
+            <li>Tsay, R. S. (2010). <em>Analysis of Financial Time Series</em>. John Wiley & Sons.</li>
+            <li>Box, G. E. P., et al. (2015). <em>Time Series Analysis: Forecasting and Control</em>.</li>
+            <li>Scikit-learn documentation on Ensemble Methods and Random Forests.</li>
+            <li>Statsmodels documentation on Time Series Analysis.</li>
+        </ul>
+    </div>
+</body>
+</html>
